@@ -6,10 +6,10 @@ export const hospitals = [
 ]
 
 export const ambulances = [
-  { id: 1, code: 'AMB-101', area: 'Salt Lake', status: 'available' },
-  { id: 2, code: 'AMB-102', area: 'Howrah', status: 'busy' },
-  { id: 3, code: 'AMB-103', area: 'Dum Dum', status: 'available' },
-  { id: 4, code: 'AMB-104', area: 'Park Street', status: 'available' },
-  { id: 5, code: 'AMB-105', area: 'Garia', status: 'busy' },
-  { id: 6, code: 'AMB-106', area: 'New Town', status: 'available' },
+  { id: 1, code: 'AMB-101', area: 'Salt Lake', status: 'available', type: 'ALS' },
+  { id: 2, code: 'AMB-102', area: 'Howrah', status: 'busy', type: 'BLS' },
+  { id: 3, code: 'AMB-103', area: 'Dum Dum', status: 'available', type: 'BLS' },
+  { id: 4, code: 'AMB-104', area: 'Park Street', status: 'available', type: 'ALS' },
+  { id: 5, code: 'AMB-105', area: 'Garia', status: 'busy', type: 'ALS' },
+  { id: 6, code: 'AMB-106', area: 'New Town', status: 'available', type: 'BLS' },
 ]

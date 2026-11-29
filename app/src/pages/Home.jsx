@@ -105,31 +105,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. How it works */}
-      <section className="mt-16 bg-slate-50 py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-3xl font-bold text-navy-900">How it works</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-center text-slate-600">
-            From the first report to the hospital door, in three steps.
-          </p>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <div key={s.title} className="relative rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                <span className="absolute -top-3 left-6 rounded-full bg-linear-to-r from-brand-600 to-navy-600 px-3 py-1 text-xs font-bold text-white">
-                  STEP {i + 1}
-                </span>
-                <div className="mb-4 mt-2 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                  <s.icon size={26} />
-                </div>
-                <h3 className="text-lg font-semibold text-navy-900">{s.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Features (hover gradient) */}
+      {/* 3. Features (hover gradient) */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-center text-3xl font-bold text-navy-900">Everything in one grid</h2>
         <p className="mx-auto mt-2 max-w-2xl text-center text-slate-600">
@@ -162,7 +138,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Who it's for */}
+      {/* 4. Who it's for */}
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-3xl font-bold text-navy-900">Built for everyone in the chain</h2>
@@ -189,7 +165,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Emergency banner */}
+      {/* 5. Emergency banner */}
       <section className="px-4 py-16">
         <div className="mx-auto max-w-6xl rounded-3xl bg-linear-to-r from-brand-700 to-navy-700 px-8 py-12 text-center text-white md:px-16">
           <h2 className="text-3xl font-bold">Need help right now?</h2>
