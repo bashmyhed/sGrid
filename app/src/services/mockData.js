@@ -26,3 +26,23 @@ export const auditLogs = [
   { id: 9, time: '2026-11-27T21:41:00+05:30', actor: 'Control Room', role: 'Dispatcher', category: 'incident', action: 'Dispatch confirmed', target: 'Incident #48177', details: 'AMB-101 → City General Hospital' },
   { id: 10, time: '2026-11-27T18:15:00+05:30', actor: 'Dr. P. Ghosh', role: 'Hospital Admin', category: 'hospital', action: 'Beds updated', target: 'Lifeline Care Centre', details: 'Available beds 6 → 0' },
 ]
+
+export const incidentStats = {
+  trend: [
+    { day: 'Sun 22', total: 12, critical: 2 },
+    { day: 'Mon 23', total: 15, critical: 4 },
+    { day: 'Tue 24', total: 11, critical: 2 },
+    { day: 'Wed 25', total: 17, critical: 5 },
+    { day: 'Thu 26', total: 14, critical: 3 },
+    { day: 'Fri 27', total: 19, critical: 6 },
+    { day: 'Sat 28', total: 8, critical: 2 },
+  ],
+  byType: [
+    { type: 'Road accident', count: 31 },
+    { type: 'Cardiac emergency', count: 22 },
+    { type: 'Breathing difficulty', count: 14 },
+    { type: 'Stroke', count: 9 },
+    { type: 'Burns', count: 6 },
+    { type: 'Other', count: 14 },
+  ],
+}
