@@ -1,4 +1,4 @@
-import { hospitals, ambulances, auditLogs, incidentStats } from './mockData'
+import { hospitals, ambulances, auditLogs, incidentStats, demoUsers } from './mockData'
 import { findMatch } from './matching'
 
 // Backend ready hole USE_MOCK = false koro
@@ -41,4 +41,27 @@ export async function getAuditLogs() {
 export async function getIncidentStats() {
   if (USE_MOCK) return incidentStats
   return request('/api/analytics/incidents')
+}
+
+export async function loginRequest(email, password) {
+  if (USE_MOCK) {
+    const found = demoUsers.find(
+      (u) => u.email === email.trim().toLowerCase() && u.password === password
+    )
+    if (!found) throw new Error('Invalid email or password')
+    // password ke user object e rakhi na
+    const user = {
+      id: found.id,
+      name: found.name,
+      role: found.role,
+      hospitalId: found.hospitalId,
+      ambulanceId: found.ambulanceId,
+    }
+    return { token: 'demo-token', user }
+  }
+  return request('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
 }

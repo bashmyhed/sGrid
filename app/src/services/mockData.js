@@ -46,3 +46,10 @@ export const incidentStats = {
     { type: 'Other', count: 14 },
   ],
 }
+
+// Shudhu demo. Asol password kokhono frontend e thake na, backend check kore.
+export const demoUsers = [
+  { id: 1, name: 'Dr. A. Sen', email: 'hospital@sgrid.demo', password: 'demo123', role: 'hospital_admin', hospitalId: 1 },
+  { id: 2, name: 'Ravi', email: 'ambulance@sgrid.demo', password: 'demo123', role: 'ambulance_operator', ambulanceId: 4 },
+  { id: 3, name: 'Control Room', email: 'dispatcher@sgrid.demo', password: 'demo123', role: 'dispatcher' },
+]

@@ -92,7 +92,7 @@ export default function Audit() {
         <p className="mt-10 text-center text-slate-500">No entries match your search.</p>
       ) : (
         <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-100 bg-white shadow-sm">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <table className="w-full min-w-180 text-left text-sm">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-semibold">Time</th>
