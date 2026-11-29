@@ -1,12 +1,13 @@
 import { hospitals, ambulances } from './mockData'
+import { findMatch } from './matching'
 
 // Backend ready hole USE_MOCK = false koro
 const USE_MOCK = true
 // Port ta placeholder, Pranoy er server er asol port jene bodle nio
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
-async function request(path) {
-  const res = await fetch(`${BASE_URL}${path}`)
+async function request(path, options) {
+  const res = await fetch(`${BASE_URL}${path}`, options)
   if (!res.ok) throw new Error(`Request failed: ${res.status}`)
   return res.json()
 }
@@ -19,4 +20,15 @@ export async function getHospitals() {
 export async function getAmbulances() {
   if (USE_MOCK) return ambulances
   return request('/api/ambulances')
+}
+
+export async function createIncident(incident) {
+  if (USE_MOCK) {
+    return { id: Date.now(), ...findMatch(incident, hospitals, ambulances) }
+  }
+  return request('/api/incidents', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(incident),
+  })
 }
