@@ -7,7 +7,7 @@ import '@fontsource/plus-jakarta-sans/600.css'
 import '@fontsource/plus-jakarta-sans/700.css'
 import './index.css'
 import App from './App.jsx'
-import AuthProvider from './context/AuthProvider.jsx'
+import AuthProvider from './context/authProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
