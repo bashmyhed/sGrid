@@ -1,4 +1,4 @@
-import { hospitals, ambulances } from './mockData'
+import { hospitals, ambulances, auditLogs } from './mockData'
 import { findMatch } from './matching'
 
 // Backend ready hole USE_MOCK = false koro
@@ -31,4 +31,9 @@ export async function createIncident(incident) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(incident),
   })
+}
+
+export async function getAuditLogs() {
+  if (USE_MOCK) return auditLogs
+  return request('/api/audit')
 }

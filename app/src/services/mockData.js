@@ -13,3 +13,16 @@ export const ambulances = [
   { id: 5, code: 'AMB-105', area: 'Garia', lat: 22.465, lng: 88.39, status: 'busy', type: 'ALS' },
   { id: 6, code: 'AMB-106', area: 'New Town', lat: 22.58, lng: 88.48, status: 'available', type: 'BLS' },
 ]
+
+export const auditLogs = [
+  { id: 1, time: '2026-11-28T09:42:00+05:30', actor: 'Dr. A. Sen', role: 'Hospital Admin', category: 'hospital', action: 'Beds updated', target: 'City General Hospital', details: 'Available beds 40 → 34' },
+  { id: 2, time: '2026-11-28T09:35:00+05:30', actor: 'Ravi (AMB-104)', role: 'Ambulance Operator', category: 'ambulance', action: 'Status changed', target: 'AMB-104', details: 'busy → available' },
+  { id: 3, time: '2026-11-28T09:12:00+05:30', actor: 'System', role: 'Matching engine', category: 'incident', action: 'Incident created', target: 'Incident #48213', details: 'High · Road accident · Park Street' },
+  { id: 4, time: '2026-11-28T09:13:00+05:30', actor: 'Control Room', role: 'Dispatcher', category: 'incident', action: 'Dispatch confirmed', target: 'Incident #48213', details: 'AMB-104 → Metro Trauma Hospital' },
+  { id: 5, time: '2026-11-28T08:50:00+05:30', actor: 'Nurse S. Roy', role: 'Hospital Admin', category: 'hospital', action: 'ICU updated', target: 'Metro Trauma Hospital', details: 'ICU available 9 → 7' },
+  { id: 6, time: '2026-11-28T08:20:00+05:30', actor: 'Dr. M. Das', role: 'Hospital Admin', category: 'hospital', action: 'Oxygen status', target: 'Sunrise Medical Institute', details: 'Oxygen available → not available' },
+  { id: 7, time: '2026-11-27T22:05:00+05:30', actor: 'Imran (AMB-102)', role: 'Ambulance Operator', category: 'ambulance', action: 'Status changed', target: 'AMB-102', details: 'available → busy' },
+  { id: 8, time: '2026-11-27T21:40:00+05:30', actor: 'System', role: 'Matching engine', category: 'incident', action: 'Incident created', target: 'Incident #48177', details: 'Critical · Cardiac emergency · Salt Lake' },
+  { id: 9, time: '2026-11-27T21:41:00+05:30', actor: 'Control Room', role: 'Dispatcher', category: 'incident', action: 'Dispatch confirmed', target: 'Incident #48177', details: 'AMB-101 → City General Hospital' },
+  { id: 10, time: '2026-11-27T18:15:00+05:30', actor: 'Dr. P. Ghosh', role: 'Hospital Admin', category: 'hospital', action: 'Beds updated', target: 'Lifeline Care Centre', details: 'Available beds 6 → 0' },
+]
