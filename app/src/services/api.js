@@ -80,7 +80,7 @@ export async function updateHospital(id, changes, actor) {
     if (actor.role !== 'hospital_admin' || actor.hospitalId !== id) {
       throw new Error('You can only update your own hospital')
     }
-    
+
     // Ekhane ami backend er moto kaj kori: validate, update, audit log
     const h = hospitals.find((x) => x.id === id)
     if (!h) throw new Error('Hospital not found')
@@ -120,5 +120,41 @@ export async function updateHospital(id, changes, actor) {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(changes),
+  })
+}
+
+// Ambulance Operator nijer ambulance er status bodlay
+export async function updateAmbulanceStatus(id, status, actor) {
+  if (USE_MOCK) {
+    // Backend er moto: nijer ambulance chhara onno ta edit kora jabe na
+    if (actor.role !== 'ambulance_operator' || actor.ambulanceId !== id) {
+      throw new Error('You can only update your own ambulance')
+    }
+    if (status !== 'available' && status !== 'busy') throw new Error('Invalid status')
+
+    const a = ambulances.find((x) => x.id === id)
+    if (!a) throw new Error('Ambulance not found')
+
+    // Status sotti bodlale-i audit entry hoy
+    if (a.status !== status) {
+      auditLogs.unshift({
+        id: Date.now(),
+        time: new Date().toISOString(),
+        actor: `${actor.name} (${a.code})`,
+        role: roleLabel[actor.role],
+        category: 'ambulance',
+        action: 'Status changed',
+        target: a.code,
+        details: `${a.status} → ${status}`,
+      })
+      a.status = status
+    }
+    return { ...a }
+  }
+  // Asol backend e ambulance id token theke ashe
+  return request(`/api/ambulances/${id}/status`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status }),
   })
 }

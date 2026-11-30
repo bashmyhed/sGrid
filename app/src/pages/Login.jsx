@@ -6,29 +6,59 @@ import { roleHome } from '../services/roles'
 
 const DEMO_PASSWORD = 'demo123'
 
-// Prottek hospital er admin account (mockData.js er demoUsers er shathe mile)
+// Ei email gulo mockData.js er demoUsers er shathe mile thakte hobe
 const hospitalAdmins = [
-  { hospital: 'City General Hospital', email: 'hospital@sgrid.demo' },
-  { hospital: 'Lifeline Care Centre', email: 'lifeline@sgrid.demo' },
-  { hospital: 'Sunrise Medical Institute', email: 'sunrise@sgrid.demo' },
-  { hospital: 'Metro Trauma Hospital', email: 'metro@sgrid.demo' },
+  { label: 'City General Hospital', email: 'hospital@sgrid.demo' },
+  { label: 'Lifeline Care Centre', email: 'lifeline@sgrid.demo' },
+  { label: 'Sunrise Medical Institute', email: 'sunrise@sgrid.demo' },
+  { label: 'Metro Trauma Hospital', email: 'metro@sgrid.demo' },
 ]
 
-const otherAccounts = [
-  { label: 'Ambulance Operator', desc: 'Update ambulance status', icon: Ambulance, email: 'ambulance@sgrid.demo' },
-  { label: 'Control Room', desc: 'Dispatch, audit and analytics', icon: Headset, email: 'dispatcher@sgrid.demo' },
+const ambulanceOperators = [
+  { label: 'AMB-101 · Suman', email: 'amb101@sgrid.demo' },
+  { label: 'AMB-102 · Imran', email: 'amb102@sgrid.demo' },
+  { label: 'AMB-103 · Joy', email: 'amb103@sgrid.demo' },
+  { label: 'AMB-104 · Ravi', email: 'ambulance@sgrid.demo' },
+  { label: 'AMB-105 · Kabir', email: 'amb105@sgrid.demo' },
+  { label: 'AMB-106 · Anwar', email: 'amb106@sgrid.demo' },
 ]
+
+const DISPATCHER_EMAIL = 'dispatcher@sgrid.demo'
 
 const fieldClass =
   'mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
 
-const demoCard =
-  'flex w-full items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4 text-left shadow-sm transition hover:border-brand-200 hover:shadow-md'
-
-function IconBox({ icon: Icon }) {
+// Demo card: shudhu email dekhay, form e kichu boshay na
+function DemoCard({ icon: Icon, title, desc, options, selected, onSelect, email }) {
+  const shown = options ? selected : email
   return (
-    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-      <Icon size={24} />
+    <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+      <div className="flex items-center gap-4">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+          <Icon size={24} />
+        </div>
+        <div>
+          <p className="font-semibold text-navy-900">{title}</p>
+          <p className="text-sm text-slate-500">{desc}</p>
+        </div>
+      </div>
+
+      {options && (
+        <select
+          aria-label={`Choose ${title}`}
+          value={selected}
+          onChange={(e) => onSelect(e.target.value)}
+          className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        >
+          {options.map((o) => (
+            <option key={o.email} value={o.email}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      )}
+
+      <p className="mt-3 select-all rounded-lg bg-slate-50 px-3 py-2 font-mono text-sm text-slate-700">{shown}</p>
     </div>
   )
 }
@@ -42,6 +72,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [adminEmail, setAdminEmail] = useState(hospitalAdmins[0].email)
+  const [ambulanceEmail, setAmbulanceEmail] = useState(ambulanceOperators[0].email)
 
   // Already logged in thakle, ager page e (na hole nijer home e) pathai
   if (user) return <Navigate to={location.state?.from || roleHome[user.role]} replace />
@@ -56,12 +87,6 @@ export default function Login() {
       setError(err.message)
       setLoading(false)
     }
-  }
-
-  function fillDemo(demoEmail) {
-    setEmail(demoEmail)
-    setPassword(DEMO_PASSWORD)
-    setError('')
   }
 
   return (
@@ -138,45 +163,36 @@ export default function Login() {
         <div>
           <h2 className="text-lg font-semibold text-navy-900">Demo accounts</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Click one to fill the form, then press Login. These work only until the real backend is connected.
+            Type the email in the form. Password for every demo account:{' '}
+            <span className="select-all rounded bg-slate-100 px-2 py-0.5 font-mono text-slate-800">
+              {DEMO_PASSWORD}
+            </span>
+            . These work only until the real backend is connected.
           </p>
 
           <div className="mt-4 space-y-3">
-            {/* Hospital Admin: ekta card, niche dropdown */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
-              <button type="button" onClick={() => fillDemo(adminEmail)} className="flex w-full items-center gap-4 text-left">
-                <IconBox icon={Stethoscope} />
-                <div>
-                  <p className="font-semibold text-navy-900">Hospital Admin</p>
-                  <p className="text-sm text-slate-500">Update beds, ICU and oxygen</p>
-                </div>
-              </button>
-              <select
-                aria-label="Choose hospital"
-                value={adminEmail}
-                onChange={(e) => {
-                  setAdminEmail(e.target.value)
-                  fillDemo(e.target.value)
-                }}
-                className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-              >
-                {hospitalAdmins.map((h) => (
-                  <option key={h.email} value={h.email}>
-                    {h.hospital}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {otherAccounts.map((a) => (
-              <button key={a.email} type="button" onClick={() => fillDemo(a.email)} className={demoCard}>
-                <IconBox icon={a.icon} />
-                <div>
-                  <p className="font-semibold text-navy-900">{a.label}</p>
-                  <p className="text-sm text-slate-500">{a.desc}</p>
-                </div>
-              </button>
-            ))}
+            <DemoCard
+              icon={Stethoscope}
+              title="Hospital Admin"
+              desc="Update beds, ICU and oxygen"
+              options={hospitalAdmins}
+              selected={adminEmail}
+              onSelect={setAdminEmail}
+            />
+            <DemoCard
+              icon={Ambulance}
+              title="Ambulance Operator"
+              desc="Update ambulance status"
+              options={ambulanceOperators}
+              selected={ambulanceEmail}
+              onSelect={setAmbulanceEmail}
+            />
+            <DemoCard
+              icon={Headset}
+              title="Control Room"
+              desc="Dispatch, audit and analytics"
+              email={DISPATCHER_EMAIL}
+            />
           </div>
         </div>
       </div>
