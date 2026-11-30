@@ -48,8 +48,13 @@ export const incidentStats = {
 }
 
 // Shudhu demo. Asol password kokhono frontend e thake na, backend check kore.
+// Shudhu demo. Asol password kokhono frontend e thake na, backend check kore.
+// Prottek hospital admin shudhu nijer hospital er shathe bandha (hospitalId).
 export const demoUsers = [
   { id: 1, name: 'Dr. A. Sen', email: 'hospital@sgrid.demo', password: 'demo123', role: 'hospital_admin', hospitalId: 1 },
+  { id: 4, name: 'Dr. P. Ghosh', email: 'lifeline@sgrid.demo', password: 'demo123', role: 'hospital_admin', hospitalId: 2 },
+  { id: 5, name: 'Dr. M. Das', email: 'sunrise@sgrid.demo', password: 'demo123', role: 'hospital_admin', hospitalId: 3 },
+  { id: 6, name: 'Nurse S. Roy', email: 'metro@sgrid.demo', password: 'demo123', role: 'hospital_admin', hospitalId: 4 },
   { id: 2, name: 'Ravi', email: 'ambulance@sgrid.demo', password: 'demo123', role: 'ambulance_operator', ambulanceId: 4 },
   { id: 3, name: 'Control Room', email: 'dispatcher@sgrid.demo', password: 'demo123', role: 'dispatcher' },
 ]
