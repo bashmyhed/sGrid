@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  /* Teal (primary) */
+  --color-brand-50: #e6faf8;
+  --color-brand-100: #c2f2ee;
+  --color-brand-200: #8fe6df;
+  --color-brand-500: #00b9ad;
+  --color-brand-600: #00a095;
+  --color-brand-700: #00827a;
+  --color-brand-900: #00433f;
+
+  /* Navy (secondary) */
+  --color-navy-50: #eef1f9;
+  --color-navy-600: #33498f;
+  --color-navy-700: #2a3d7c;
+  --color-navy-900: #1b2a5c;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
