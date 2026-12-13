@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!sehrms/
+sehrms/__pycache__/
