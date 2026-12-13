@@ -241,3 +241,13 @@ def test_secondary_shift_role_is_scoped_and_revocable(api, auth):
     assert api.get("/facilities/2/inventory", headers=driver).status_code == 200
     assert api.delete(f"{url}/{key}", headers=admin).status_code == 204
     assert api.get("/auth/me", headers=driver).status_code == 401
+
+
+@pytest.mark.basic
+def test_public_summary_counts_on_duty_only(api, auth):
+    assert api.get("/public/summary").json() == {"on_duty": 2}
+    result = api.put(
+        "/ambulances/1/duty", headers=auth("driver"), json={"status": "out_of_service"}
+    )
+    result.raise_for_status()
+    assert api.get("/public/summary").json() == {"on_duty": 1}

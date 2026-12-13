@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
 
+from . import responses
 from .db import (
     DB,
     User,
@@ -102,7 +103,7 @@ def find(db, kind, lat, lon, requirements, radius=20020):
     return sorted(rows, key=lambda r: (r["distance_km"], r["id"]))
 
 
-@router.get("/public/hospitals")
+@router.get("/public/hospitals", response_model=list[responses.FinderResult])
 def hospitals(query: Annotated[HospitalSearch, Query()], db: DB):
     return find(
         db,
@@ -114,7 +115,7 @@ def hospitals(query: Annotated[HospitalSearch, Query()], db: DB):
     )
 
 
-@router.get("/public/blood-banks")
+@router.get("/public/blood-banks", response_model=list[responses.FinderResult])
 def banks(query: Annotated[BankSearch, Query()], db: DB):
     return find(
         db,
@@ -138,7 +139,7 @@ def register_facility(data: Facility, db: DB, user: User):
     return {"id": new, **data.model_dump()}
 
 
-@router.get("/facilities/{facility_id}/inventory")
+@router.get("/facilities/{facility_id}/inventory", response_model=list[responses.Stock])
 def inventory(facility_id: int, db: DB, user: User):
     facility_access(user, facility_id)
     record(db, "SELECT id FROM facilities WHERE id=?", (facility_id,))
@@ -166,7 +167,7 @@ def inventory_change(db, user, previous, current, action):
             )
 
 
-@router.put("/facilities/{facility_id}/inventory")
+@router.put("/facilities/{facility_id}/inventory", response_model=responses.Stock)
 def update_inventory(facility_id: int, data: Inventory, db: DB, user: User):
     facility_access(user, facility_id, write=True)
     facility = record(db, "SELECT * FROM facilities WHERE id=?", (facility_id,))
@@ -300,7 +301,7 @@ def settle(
         )
 
 
-@router.post("/requests", status_code=201)
+@router.post("/requests", status_code=201, response_model=responses.SupplyOrder)
 def create_request(data: ResourceRequest, db: DB, user: User):
     allow(user, "hospital", "bank")
     source = record(db, "SELECT * FROM facilities WHERE id=?", (data.supplier_id,))
@@ -329,7 +330,7 @@ def create_request(data: ResourceRequest, db: DB, user: User):
     return row
 
 
-@router.get("/requests")
+@router.get("/requests", response_model=list[responses.SupplyOrder])
 def list_requests(db: DB, user: User):
     allow(user, "admin", "dispatcher", "hospital", "bank", "viewer")
     return db.execute(
@@ -342,7 +343,7 @@ def list_requests(db: DB, user: User):
     ).fetchall()
 
 
-@router.patch("/requests/{request_id}")
+@router.patch("/requests/{request_id}", response_model=responses.SupplyOrder)
 def decide(request_id: int, data: Decision, db: DB, user: User):
     row = record(db, "SELECT * FROM requests WHERE id=?", (request_id,))
     facility_access(
@@ -438,7 +439,7 @@ def visible_units(db, user):
     ).fetchall()
 
 
-@router.get("/ambulances")
+@router.get("/ambulances", response_model=list[responses.Vehicle])
 def units(db: DB, user: User):
     allow(user, "driver", "admin", "dispatcher", "hospital", "viewer")
     return visible_units(db, user)
@@ -539,3 +540,10 @@ def facility_history(facility_id: int, db: DB, user: User):
             (facility_id, facility_id),
         ).fetchall()
     )
+
+
+@router.get("/public/summary", response_model=responses.Summary)
+def public_summary(db: DB):
+    return db.execute(
+        "SELECT count(*) AS on_duty FROM ambulances WHERE status!='out_of_service'"
+    ).fetchone()

@@ -71,3 +71,11 @@ Email delivery uses an optional SMTP worker. Set `SEHRMS_SMTP_HOST` and `SEHRMS_
 HTTP 401 indicates a missing, invalid or expired session. A 403 indicates insufficient scope. A 404 covers missing records and private records concealed from the caller. A 409 covers state transitions, stale inventory versions and allocation conflicts. A 422 identifies invalid input. Login and public incident submissions are limited to 30 per minute per client address for each action. A 429 includes a retry interval.
 
 The backend implements the demonstrator with SQLite, application-side distance calculations and a database-backed live feed. The seed is synthetic and can be edited through normal inventory and dispatch operations. SMS, mobile push, route optimization, demand forecasting and external hospital feeds are outside this implementation. The frontend supplies map tiles and device GPS. The integration tests exercise SMTP retries and address parsing with test doubles.
+
+## Connected browser deployment
+
+The React client uses the native routes above through a same-origin proxy. For example, its browser login URL is `/api/auth/login` and the forwarded FastAPI route is `/auth/login`. The proxy also forwards WebSocket upgrades for `/api/live` and SSE for `/api/events`. Operators who separately expose the HTTP API to a browser on another origin can set `SEHRMS_CORS_ORIGINS` to a comma-separated list of allowed origins. The same-origin configuration needs no CORS setting.
+
+`GET /public/summary` returns a single integer, for example `{"on_duty":2}`. It counts idle and assigned crews and excludes out-of-service vehicles. Public responses omit vehicle identities and positions. The dispatcher confirms the reported priority through the triage endpoint before making an assignment.
+
+The connected dashboard displays daily demand and counts by type. Inventory saves use one row and its version. Audit labels use an actor ID or System. See the [frontend setup and browser checks](../../app/README.md).

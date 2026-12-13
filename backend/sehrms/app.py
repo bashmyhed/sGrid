@@ -1,8 +1,10 @@
+import os
 import sqlite3
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from . import auth, dashboard, geocoding, incidents, resources
@@ -20,6 +22,16 @@ def create_app(database=None):
     app = FastAPI(
         title="SEHRMS emergency resource API", version="1.0", lifespan=lifespan
     )
+    origins = [
+        s.strip() for s in os.getenv("SEHRMS_CORS_ORIGINS", "").split(",") if s.strip()
+    ]
+    if origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+            allow_headers=["Content-Type", "Authorization", "X-Report-Token"],
+        )
     app.state.database = path
     app.state.limiter = auth.RateLimiter()
     for router in (

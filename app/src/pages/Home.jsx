@@ -2,15 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Hospital, Ambulance, MapPin, Users, TrendingUp, ClipboardList,
-  BedDouble, HeartPulse, Siren, Stethoscope, Check, ArrowRight,
+  BedDouble, HeartPulse, Stethoscope, Check, ArrowRight,
 } from 'lucide-react'
 import { getHospitals, getAmbulances } from '../services/api'
-
-const steps = [
-  { icon: Siren, title: 'Report Incident', desc: 'Location and type of emergency are captured in seconds.' },
-  { icon: MapPin, title: 'Smart Match', desc: 'Haversine distance finds the nearest hospital with free beds and the closest free ambulance.' },
-  { icon: Ambulance, title: 'Dispatch & Track', desc: 'Status updates reach everyone in real time through live updates.' },
-]
 
 const features = [
   { icon: Hospital, title: 'Hospital Resources', desc: 'Live bed, ICU and oxygen availability across hospitals.', to: '/hospitals' },

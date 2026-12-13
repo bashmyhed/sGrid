@@ -8,6 +8,7 @@ from threading import Lock
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 
+from . import responses
 from .db import (
     DB,
     Credential,
@@ -55,7 +56,7 @@ class RateLimiter:
             queue.append(timestamp)
 
 
-@router.post("/auth/login")
+@router.post("/auth/login", response_model=responses.Session)
 def login(data: Credentials, request: Request, db: DB):
     request.app.state.limiter.check("login", request)
     user = db.execute("SELECT * FROM users WHERE email=?", (data.email,)).fetchone()
@@ -76,7 +77,7 @@ def login(data: Credentials, request: Request, db: DB):
     return {"access_token": secret, "token_type": "bearer", "expires_in": 28800}
 
 
-@router.get("/auth/me")
+@router.get("/auth/me", response_model=responses.Identity)
 def me(user: User):
     return user
 

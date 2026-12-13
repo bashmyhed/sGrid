@@ -19,37 +19,3 @@ export function eta(distanceKm) {
 }
 
 // Prottek item e distanceKm jog kore, kachhe theke dure sajay
-function rankByDistance(items, point) {
-  return items
-    .map((item) => ({ ...item, distanceKm: haversine(point.lat, point.lng, item.lat, item.lng) }))
-    .sort((a, b) => a.distanceKm - b.distanceKm)
-}
-
-export function findMatch(incident, hospitals, ambulances) {
-  const point = { lat: incident.lat, lng: incident.lng }
-
-  // Hospital: bed free, ICU/oxygen lagle seta thakte hobe
-  const eligibleHospitals = hospitals.filter(
-    (h) =>
-      h.availableBeds > 0 &&
-      (!incident.needsIcu || h.icuAvailable > 0) &&
-      (!incident.needsOxygen || h.oxygen)
-  )
-
-  // Ambulance: shudhu free gulo. Critical hole ALS prefer kori (jodi ache)
-  let freeAmbulances = ambulances.filter((a) => a.status === 'available')
-  if (incident.severity === 'critical') {
-    const als = freeAmbulances.filter((a) => a.type === 'ALS')
-    if (als.length > 0) freeAmbulances = als
-  }
-
-  const rankedHospitals = rankByDistance(eligibleHospitals, point)
-  const rankedAmbulances = rankByDistance(freeAmbulances, point)
-
-  return {
-    hospital: rankedHospitals[0] ?? null,
-    ambulance: rankedAmbulances[0] ?? null,
-    otherHospitals: rankedHospitals.slice(1, 3),
-    otherAmbulances: rankedAmbulances.slice(1, 3),
-  }
-}

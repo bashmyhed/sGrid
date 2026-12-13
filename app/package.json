@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "contract": "cd ../backend && .venv/bin/python -c \"import json; from sehrms.app import create_app; print(json.dumps(create_app().openapi()))\" | ../app/node_modules/.bin/openapi-typescript -o ../app/src/connected/api-types.d.ts",
+    "test:browser": "playwright test",
+    "typecheck": "tsc -p tsconfig.contract.json"
   },
   "dependencies": {
     "@fontsource/plus-jakarta-sans": "^5.3.0",
@@ -21,6 +24,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -28,6 +32,9 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
     "vite": "^8.4.0"
   }
 }

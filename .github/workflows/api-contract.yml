@@ -1,0 +1,19 @@
+name: Connected API contract
+on: [push, pull_request]
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m venv backend/.venv && backend/.venv/bin/pip install -r backend/requirements-dev.txt
+      - run: npm ci --prefix app
+      - run: npm run contract --prefix app && git diff --exit-code -- app/src/connected/api-types.d.ts
+      - run: backend/.venv/bin/python -m pytest backend/tests -q
+      - run: npm run typecheck --prefix app && npm run lint --prefix app && npm run build --prefix app
+      - run: cd app && npx playwright install --with-deps chromium && npm run test:browser

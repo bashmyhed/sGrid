@@ -6,6 +6,7 @@ from datetime import date, datetime
 from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import StreamingResponse
 
+from . import responses
 from .db import (
     DB,
     Credential,
@@ -80,12 +81,16 @@ def markers(db, user):
     return result
 
 
-@router.get("/map")
+@router.get(
+    "/map",
+    response_model=list[responses.PublicFacility | responses.MovingMarker],
+    response_model_exclude_unset=True,
+)
 def map_data(db: DB, user: Guest):
     return markers(db, user)
 
 
-@router.get("/notifications")
+@router.get("/notifications", response_model=list[responses.Notification])
 def inbox(db: DB, user: User):
     return db.execute(
         "SELECT * FROM notifications WHERE user_id=? ORDER BY id DESC", (user["id"],)
@@ -123,7 +128,7 @@ def delivery(db: DB, user: User):
     ).fetchall()
 
 
-@router.get("/audit")
+@router.get("/audit", response_model=list[responses.AuditEntry])
 def audit_log(db: DB, user: User, entity: str | None = None):
     allow(user, "admin")
     return history(
@@ -134,7 +139,7 @@ def audit_log(db: DB, user: User, entity: str | None = None):
     )
 
 
-@router.get("/analytics")
+@router.get("/analytics", response_model=responses.Analytics)
 def analytics(db: DB, user: User):
     allow(user, "admin", "dispatcher", "hospital", "bank", "driver", "viewer")
     global_scope = user["role"] in ("admin", "dispatcher")
@@ -204,6 +209,12 @@ def analytics(db: DB, user: User):
 
 def live_scope(db, user, event):
     entity, key = event["entity"], event["entity_id"]
+    if (
+        entity == "ambulance"
+        and event["action"] in ("registered", "duty")
+        and (not user or user["role"] == "citizen")
+    ):
+        return {"type": "refresh", "entity": "public_summary"}
     if entity == "inventory":
         row = json.loads(event["after_state"])
         if not user or user["role"] == "citizen":

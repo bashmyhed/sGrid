@@ -3,6 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Header, HTTPException, Request
 
+from . import responses
 from .db import (
     DB,
     Guest,
@@ -62,7 +63,7 @@ def announce(db, user, before, after, action):
     notify(db, targets, "incident_" + action, key)
 
 
-@router.post("/incidents", status_code=201)
+@router.post("/incidents", status_code=201, response_model=responses.Receipt)
 def report(data: Incident, request: Request, db: DB, user: Guest):
     if user:
         allow(user, "admin", "dispatcher", "driver", "hospital", "citizen")
@@ -88,7 +89,7 @@ def report(data: Incident, request: Request, db: DB, user: Guest):
     return {"id": key, "status": "reported", "tracking_token": secret}
 
 
-@router.get("/incidents/{key}/status")
+@router.get("/incidents/{key}/status", response_model=responses.ReportStatus)
 def report_status(
     key: int, db: DB, token: Annotated[str, Header(alias="X-Report-Token")]
 ):
@@ -126,7 +127,7 @@ def correct_location(
     return {"id": key, **data.model_dump()}
 
 
-@router.get("/incidents")
+@router.get("/incidents", response_model=list[responses.Case])
 def incidents(db: DB, user: User):
     allow(user, "admin", "dispatcher", "driver", "hospital", "viewer")
     result = []
@@ -175,7 +176,7 @@ def requirements(row):
     return [(row[field], "", 1) for field in ("bed", "equipment") if row[field]]
 
 
-@router.get("/incidents/{key}/matches")
+@router.get("/incidents/{key}/matches", response_model=responses.Matches)
 def matches(key: int, db: DB, user: User):
     allow(user, "dispatcher", "admin")
     row = incident(db, key)
@@ -286,7 +287,7 @@ def allocate(db, user, row, data):
     )
 
 
-@router.post("/incidents/{key}/assign")
+@router.post("/incidents/{key}/assign", response_model=responses.Case)
 def assign(key: int, data: Assignment, db: DB, user: User):
     allow(user, "dispatcher", "admin")
     row = incident(db, key)
@@ -364,7 +365,7 @@ NEXT = {
 }
 
 
-@router.patch("/incidents/{key}/status")
+@router.patch("/incidents/{key}/status", response_model=responses.Case)
 def progress(key: int, data: Stage, db: DB, user: User):
     row = authorized_incident(db, key, user)
     allow(user, "dispatcher", "admin", "driver", "hospital")

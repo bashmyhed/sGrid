@@ -1,0 +1,101 @@
+.workspace {
+  color: #17294d;
+  min-height: 100vh;
+  background: #f6faf9;
+  font-family: var(--font-sans);
+}
+.workspace header,
+.workspace nav,
+.workspace main {
+  padding: 1rem max(5vw, calc((100vw - 1080px) / 2));
+}
+.workspace header {
+  background: #17294d;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.workspace header > a:first-child {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.brand-logo {
+  width: 32px;
+}
+.workspace nav {
+  background: white;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid #c5d8d6;
+}
+.workspace nav .active {
+  color: #007166;
+  text-decoration: underline;
+}
+.workspace h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+.workspace h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+.workspace form,
+.workspace article {
+  background: white;
+  padding: 1rem;
+  margin: 0.7rem 0;
+  border: 1px solid #c5d8d6;
+  border-radius: 0.45rem;
+}
+.workspace label {
+  display: inline-grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0.75rem 0.4rem 0;
+}
+.workspace input,
+.workspace select {
+  background: white;
+  border: 1px solid #869f9c;
+  border-radius: 0.3rem;
+  padding: 0.45rem;
+  color: #17294d;
+}
+.workspace button,
+.workspace .action {
+  background: #006e63;
+  color: white;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.35rem;
+  margin: 0.3rem;
+  cursor: pointer;
+}
+.workspace button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.workspace [role="alert"] {
+  color: #923d29;
+}
+.workspace dt {
+  font-weight: 700;
+}
+.workspace ul {
+  padding-left: 1rem;
+  list-style: disc;
+}
+.workspace code {
+  overflow-wrap: anywhere;
+}
+.workspace meter {
+  width: min(50vw, 360px);
+  margin: 0 1rem;
+}
